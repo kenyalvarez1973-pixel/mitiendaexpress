@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hogar - MiTiendaExpress</title>
+  <link rel="stylesheet" href="css/hogar.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" style="text-decoration: none;">MiTiendaExpress</a>
+      <button class="cart-btn-trigger" id="openCartBtn">
+        🛒 Carretilla <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-title">
+      <h1>Artículos para el Hogar</h1>
+      <p>Todo lo que necesitas para equipar y decorar tus espacios.</p>
+    </div>
+
+    <div class="categories">
+      <a href="tienda.html" class="category-btn">Todos</a>
+      <a href="tecnologia.html" class="category-btn">Tecnología</a>
+      <a href="ropa.html" class="category-btn">Ropa & Moda</a>
+      <a href="hogar.html" class="category-btn active">Hogar</a>
+      <a href="accesorios.html" class="category-btn">Accesorios</a>
+    </div>
+
+    <div class="services-grid" id="productsGrid"></div>
+  </main>
+
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu Carretilla</h2>
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Tu carretilla está vacía.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices('hogar');
+    });
+  </script>
+</body>
+</html>

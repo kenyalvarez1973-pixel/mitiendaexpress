@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Tienda Express - Iniciar Sesión</title>
+
+<link rel="stylesheet" href="css/login.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body>
+
+<div class="login">   
+
+<!-- LOGO CON CLASE Y ESTILO EN LÍNEA DE RESPALDO -->
+<div class="logo-container">
+  <img src="img/logo.jpeg" alt="Mi Tienda Express Logo" class="mini-logo" style="width: 80px; height: auto;">
+</div>
+
+<h1>Mi Tienda Express</h1>
+
+<p>Bienvenido</p>
+
+<input
+type="email"
+id="email"
+placeholder="Correo electrónico">
+
+<input
+type="password"
+id="password"
+placeholder="Contraseña">
+
+<button onclick="login()">
+Iniciar Sesión
+</button>
+
+<p id="mensaje"></p>
+
+<a href="registro.html">
+Crear una cuenta
+</a>
+<a href="https://www.facebook.com/profile.php?id=61592653200520"
+   target="_blank"
+   class="btn-facebook">
+
+    <img src="img/facebook.png" alt="Facebook" class="icono-facebook">
+
+    Visítanos en Facebook
+
+</a>
+</a>
+</div>
+
+<script src="js/supabase.js"></script>
+<script src="js/login.js"></script>
+
+</body>
+</html>

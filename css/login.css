@@ -1,0 +1,155 @@
+/* ==========================================
+   VARIABLES GLOBALES Y RESET
+   ========================================== */
+/* ==========================================
+   VARIABLES GLOBALES Y RESET
+   ========================================== */
+:root {
+  
+  --primary: #ff3030;
+  --primary-hover: #00a4ab;
+
+  /* COLORES ACCENTUADOS DE TU LOGO (Para botones, etiquetas y alertas) */
+  --accent-pink: #ff006e;     /* Rosado brillante */
+  --accent-yellow: #ff0000;   /* Naranja/Amarillo */
+  --accent-purple: #7b2cbf;   /* Morado/Púrpura */
+
+  /* FONDOS Y TEXTOS */
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #e70404;      /* Azul muy oscuro/Casi negro como las letras del logo */
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --danger: #ff006e;         /* Puedes usar el rosado del logo para acciones destructivas */
+}
+
+/* Centramos todo el contenedor de Login en la pantalla */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* ==========================================
+   TARJETA Y ELEMENTOS DEL LOGIN
+   ========================================== */
+.login {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px; /* Ancho cómodo para el formulario */
+  display: flex;
+  flex-direction: column; /* Apila todos los inputs y botones hacia abajo */
+  gap: 0.8rem;
+}
+
+/* --- LOGO A LA DERECHA --- */
+.logo-container {
+  display: flex;
+  justify-content: flex-end; /* Lo empuja a la derecha */
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.mini-logo {
+  width: 85px !important;  /* Tamaño controlado del logo */
+  height: auto !important; /* Mantiene la proporción */
+  display: block;
+}
+
+/* --- TÍTULOS Y TEXTOS --- */
+.login h1 {
+  font-size: 1.6rem;
+  color: var(--text-main);
+}
+
+.login p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --- CAMPOS DE TEXTO (INPUTS) --- */
+.login input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.login input:focus {
+  border-color: var(--primary);
+}
+
+/* --- BOTÓN DE INICIO DE SESIÓN --- */
+.login button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.login button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- ENLACES Y MENSAJES --- */
+.login a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.login a:hover {
+  text-decoration: underline;
+}
+
+#mensaje {
+  font-size: 0.85rem;
+  text-align: center;
+}
+.redes-sociales{
+    margin-top:20px;
+    text-align:center;
+}
+.btn-facebook{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    color:#d60000;
+    text-decoration:none;
+    font-size:15px;
+    margin-top:10px;
+}
+.icono-facebook{
+    width:18px;
+    height:18px;
+    margin-right:6px;
+    vertical-align:middle;
+    transition:0.3s;
+}
+
+.icono-facebook:hover{
+    transform:scale(1.1);
+}

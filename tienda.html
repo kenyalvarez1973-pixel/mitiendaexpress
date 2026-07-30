@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Multiproductos - Carretilla de Compras</title>
+  <!-- Archivo CSS externo -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Encabezado / Navegación -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" style="text-decoration: none;">MiTiendaExpress</a>
+      <button class="cart-btn-trigger" id="openCartBtn">
+        🛒 Carretilla <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main>
+    <div class="hero-title">
+      <h1>Catálogo de Productos</h1>
+      <p>Encuentra las mejores ofertas en variedad de artículos para ti y tu hogar.</p>
+    </div>
+
+    <!-- Menú de Navegación por Categorías -->
+    <div class="categories">
+      <a href="tienda.html" class="category-btn active">Todos</a>
+      <a href="tecnologia.html" class="category-btn">Tecnología</a>
+      <a href="ropa.html" class="category-btn">Ropa & Moda</a>
+      <a href="hogar.html" class="category-btn">Hogar</a>
+      <a href="accesorios.html" class="category-btn">Accesorios</a>
+      <button onclick="logout()">
+Cerrar sesión
+</button>
+    </div>
+
+    <!-- Contenedor de Productos (Se llena dinámicamente desde el JS) -->
+    <div class="services-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Carretilla Lateral (Drawer) -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu Carretilla de Compras</h2>
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+
+    <!-- Lista de artículos en la carretilla -->
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Tu carretilla está vacía.</p>
+    </div>
+
+    <!-- Footer de la carretilla con totales -->
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total a Pagar:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Finalizar Compra</button>
+    </div>
+  </aside>
+
+  <!-- Archivo JavaScript externo -->
+ <script src="js/script.js"></script>
+  <script src="js/pago.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pasa como argumento la categoría correspondiente ('todos', 'hogar', 'tecnologia', etc.)
+      renderServices('todos');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<script src="js/tienda.js"></script>
+
+<script>
+
+async function verificarSesion(){
+
+const {data}=await supabaseClient.auth.getSession();
+
+if(!data.session){
+
+window.location="index.html";
+
+}
+
+}
+
+verificarSesion();
+
+</script>
+</body>
+</html>
